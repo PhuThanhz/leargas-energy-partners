@@ -65,26 +65,26 @@ const corridors: Corridor[] = [
     pdp8Status: "Priority renewable centre",
   },
   {
-    id: "mangrove-belt",
-    name: "Mangrove & Coastal Belt",
-    province: "Trà Vinh · Bến Tre · Sóc Trăng",
-    type: "Eco-integrated nearshore generation",
-    photo: photos.mangroveNearshore.src,
-    alt: photos.mangroveNearshore.alt,
-    potentialMw: 4200,
-    grid: "220 / 110 kV coastal",
-    pdp8Status: "IFC & green debt aligned",
+    id: "solar-belt",
+    name: "South-Central Solar Belt",
+    province: "Ninh Thuận · Bình Thuận · Tây Ninh",
+    type: "Utility-scale solar & co-located BESS",
+    photo: photos.solarUtility.src,
+    alt: photos.solarUtility.alt,
+    potentialMw: 6000,
+    grid: "500 / 220 kV",
+    pdp8Status: "Solar + storage priority",
   },
   {
-    id: "marine-causeways",
-    name: "Nearshore Marine Causeways",
-    province: "Bạc Liêu · Vĩnh Châu · Đông Hải",
-    type: "Shallow-water turbines with jetty access",
-    photo: photos.nearshoreJetty.src,
-    alt: photos.nearshoreJetty.alt,
-    potentialMw: 3800,
-    grid: "220 kV nearshore",
-    pdp8Status: "Operating & Phase-2 expansion",
+    id: "rooftop-hubs",
+    name: "Southern C&I Rooftop Hubs",
+    province: "Bình Dương · Đồng Nai · Long An",
+    type: "Industrial-park rooftop solar portfolios",
+    photo: photos.solarRooftop.src,
+    alt: photos.solarRooftop.alt,
+    potentialMw: 2600,
+    grid: "22 / 110 kV distribution",
+    pdp8Status: "Decree 135 self-consumption",
   },
   {
     id: "highlands-dppa",
@@ -100,7 +100,7 @@ const corridors: Corridor[] = [
 ]
 
 /**
- * Corridors: showcases Vietnam's 6 signature wind energy landscapes with an interactive
+ * Corridors: showcases Vietnam's signature wind and solar landscapes with an interactive
  * regional index, vivid Veo 3 drone video + photographic viewport, filmstrip selector, and live PDP8 metrics.
  */
 export function CorridorsSection() {
