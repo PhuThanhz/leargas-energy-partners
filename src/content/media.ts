@@ -75,6 +75,18 @@ export const photos = {
     src: "/images/mekong-intertidal.jpg",
     alt: "Aerial view of an intertidal wind farm and over-water walkways in the Mekong Delta",
   },
+  solarUtility: {
+    src: "/images/solar-utility.jpg",
+    alt: "Aerial view of a utility-scale solar farm catching the low golden sun",
+  },
+  solarRooftop: {
+    src: "/images/solar-rooftop.jpg",
+    alt: "Rooftop solar panels across an industrial warehouse at sunset",
+  },
+  bessStorage: {
+    src: "/images/bess-storage.jpg",
+    alt: "Battery energy storage container beside solar panels under a cloudy sky",
+  },
 } satisfies Record<string, Photo>
 
 export const heroSlides = [
@@ -113,7 +125,7 @@ export const gallerySlides: GallerySlide[] = [
     status: "Strategic Horizon",
   },
   {
-    ...photos.aerialGolden,
+    ...photos.solarUtility,
     kicker: "Utility Solar",
     title: "High-yield ground generation",
     text: "Utility-scale solar farms positioned for DPPA direct power purchase and secondary portfolio transactions.",
@@ -122,12 +134,21 @@ export const gallerySlides: GallerySlide[] = [
     status: "Operational & Pipeline",
   },
   {
-    ...photos.sunsetSky,
+    ...photos.solarRooftop,
     kicker: "Roof-top Solar",
     title: "Distributed C&I portfolios",
     text: "Commercial & Industrial (C&I) rooftop assets offering immediate cash flow and investment-grade corporate PPAs.",
     capacity: "1MW – 25MW+ Portfolios",
     keyFocus: "Corporate credit risk & Long-term lease structure",
     status: "Active Syndication",
+  },
+  {
+    ...photos.bessStorage,
+    kicker: "Battery Storage",
+    title: "Firming the grid",
+    text: "Grid-scale battery energy storage (BESS) that firms renewable output and captures capacity and ancillary-service value.",
+    capacity: "20MW – 200MWh+",
+    keyFocus: "Grid ancillary services & capacity revenue",
+    status: "Emerging Pipeline",
   },
 ]
