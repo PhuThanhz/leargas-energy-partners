@@ -9,6 +9,7 @@ import {
   StaggerItem,
 } from "@/components/motion/reveal"
 import type { SiteContent } from "@/content/site"
+import { cn } from "@/lib/utils"
 
 const ABOUT_VIDEO_SRC = "/videos/about-wind.mp4?v=3"
 const ABOUT_POSTER_SRC = "/images/about-wind-poster.jpg"
@@ -16,6 +17,8 @@ const ABOUT_POSTER_SRC = "/images/about-wind-poster.jpg"
 /** Who we are: a tall cinematic turbine showcase beside the firm's thesis, headline numbers and pillars. */
 export function FirmIdentity({ content }: { content: SiteContent["about"] }) {
   const { stats, pillars } = content
+  // Four figures read better as a 2×2 grid than squeezed into one row.
+  const statCols = stats.length === 4 ? 2 : Math.max(stats.length, 1)
   return (
     <section
       id="about"
@@ -56,17 +59,22 @@ export function FirmIdentity({ content }: { content: SiteContent["about"] }) {
           <div className="mt-[clamp(24px,5vh,52px)]">
             <LineDraw className="bg-ink/15" />
             <div
-              className="grid divide-x divide-ink/10"
-              style={{
-                gridTemplateColumns: `repeat(${Math.max(stats.length, 1)}, minmax(0, 1fr))`,
-              }}
+              className="grid"
+              style={{ gridTemplateColumns: `repeat(${statCols}, minmax(0, 1fr))` }}
             >
               {stats.map((s, i) => (
                 <div
                   key={`${s.label}-${i}`}
-                  className="min-w-0 py-[clamp(18px,3.2vh,28px)] pr-3 pl-3 first:pl-0 sm:pr-5 sm:pl-5"
+                  className={cn(
+                    "min-w-0 pr-3 sm:pr-5",
+                    stats.length > statCols
+                      ? "py-[clamp(14px,2.4vh,22px)]"
+                      : "py-[clamp(18px,3.2vh,28px)]",
+                    i % statCols > 0 && "border-l border-ink/10 pl-3 sm:pl-5",
+                    i >= statCols && "border-t border-ink/10"
+                  )}
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 font-heading text-[clamp(22px,min(2.35vw,4.2vh),38px)] leading-none font-bold tracking-[-0.03em] text-green tabular-nums">
+                  <div className="flex items-baseline gap-x-1.5 font-heading text-[clamp(22px,min(2.35vw,4.2vh),38px)] leading-none font-bold tracking-[-0.03em] text-green tabular-nums">
                     <span className="whitespace-nowrap">{s.value}</span>
                     <span className="text-[12px] font-semibold tracking-normal whitespace-nowrap text-gold-deep sm:text-[13px]">
                       {s.unit}

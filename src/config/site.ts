@@ -9,6 +9,8 @@ export const siteConfig = {
   keywords: [
     "investment advisory Vietnam",
     "energy M&A Vietnam",
+    "wind and solar M&A Vietnam",
+    "battery energy storage Vietnam",
     "renewable energy investment APAC",
     "market entry Vietnam",
     "project development advisory",

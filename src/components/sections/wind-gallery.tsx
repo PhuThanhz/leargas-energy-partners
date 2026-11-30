@@ -22,7 +22,7 @@ const SPEED = 28
 const ease = [0.22, 1, 0.36, 1] as const
 
 /**
- * The wind spectrum as a slowly drifting, endless photo reel (Flickity-style): it glides on its
+ * The renewable portfolio as a slowly drifting, endless photo reel (Flickity-style): it glides on its
  * own, can be dragged, pauses on hover, and the tabs / arrows glide it to a given segment.
  */
 export function WindGallery({ content }: { content: SiteContent["portfolio"] }) {
@@ -93,7 +93,7 @@ export function WindGallery({ content }: { content: SiteContent["portfolio"] }) 
     <section
       ref={sectionRef}
       id="portfolio"
-      aria-label="The wind spectrum"
+      aria-label="Renewable portfolio"
       className="relative section-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,#f7f2e7_0%,#ebe3d2_100%)] py-12 text-ink selection:bg-gold selection:text-ink md:py-16 lg:py-[clamp(28px,5vh,56px)]"
     >
       <div

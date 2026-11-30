@@ -108,14 +108,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   about: {
     title: "Accelerating Vietnam's",
-    accent: "wind energy transition.",
-    intro: "International capital, connected to Vietnam's best wind assets.",
+    accent: "clean energy transition.",
+    intro: "International capital, connected to Vietnam's best wind, solar and storage assets.",
     image: { ...photos.mistyMountain },
     caption: "Clean energy infrastructure, Vietnam",
     stats: [
-      { value: "26–38", unit: "GW", label: "Onshore wind target" },
-      { value: "10–15%", unit: "/ year", label: "Electricity demand growth" },
-      { value: "10%", unit: "/ year", label: "GDP growth target" },
+      { value: "38.56", unit: "GW", label: "Onshore wind · 2030" },
+      { value: "6", unit: "GW", label: "Offshore wind · 2030" },
+      { value: "62–82", unit: "GW", label: "Solar · 2030" },
+      { value: "13.3–25.1", unit: "GW", label: "Battery storage · 2030" },
     ],
     pillars: [
       {
@@ -143,8 +144,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     }),
   },
   portfolio: {
-    title: "From utility-scale onshore",
-    accent: "to open ocean waters.",
+    title: "Wind, solar",
+    accent: "and the storage behind them.",
     intro: "Core renewable segments, each with its own risk and return.",
     slides: gallerySlides.map((s) => ({
       kicker: s.kicker,
