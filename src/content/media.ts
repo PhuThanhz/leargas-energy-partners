@@ -76,8 +76,8 @@ export const photos = {
     alt: "Aerial view of an intertidal wind farm and over-water walkways in the Mekong Delta",
   },
   solarUtility: {
-    src: "/images/solar-utility.jpg",
-    alt: "Aerial view of a utility-scale solar farm catching the low golden sun",
+    src: "/images/solar-farm-aerial.jpg",
+    alt: "Aerial view of a utility-scale solar farm set among green farmland",
   },
   solarRooftop: {
     src: "/images/solar-rooftop.jpg",
