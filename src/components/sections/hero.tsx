@@ -2,45 +2,75 @@
 
 import { motion } from "motion/react"
 import Link from "next/link"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { arrowButton } from "@/components/shared/arrow-button"
 import type { SiteContent } from "@/content/site"
 import { cn } from "@/lib/utils"
 
-const HERO_VIDEO_SRC = "/videos/hero-wind.mp4?v=3"
-const HERO_POSTER_SRC = "/images/hero-wind-poster.jpg"
+/** Background scenes, one per sector: each plays once, then cross-fades into the next. */
+const HERO_SCENES = [
+  { src: "/videos/hero-wind.mp4?v=3", poster: "/images/hero-wind-poster.jpg" },
+  { src: "/videos/hero-solar.mp4?v=1", poster: "/images/hero-solar-poster.jpg" },
+  { src: "/videos/hero-storage.mp4?v=1", poster: "/images/hero-storage-poster.jpg" },
+]
+/** Seconds of overlap while one scene fades into the next. */
+const CROSSFADE_S = 1.4
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function Hero({ content }: { content: SiteContent["hero"] }) {
-  const videoRef = useRef<HTMLVideoElement>(null)
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+  const [active, setActive] = useState(0)
+  const single = HERO_SCENES.length < 2
 
+  // Start the active scene from its first frame whenever it changes.
   useEffect(() => {
-    const v = videoRef.current
+    const v = videoRefs.current[active]
     if (!v) return
     v.defaultMuted = true
     v.muted = true
+    v.currentTime = 0
     void v.play().catch(() => {})
-  }, [])
+  }, [active])
+
+  // Hand over to the next scene shortly before the active one ends, so the two overlap.
+  const onTimeUpdate = (i: number) => (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (single || i !== active) return
+    const v = e.currentTarget
+    if (v.duration && v.duration - v.currentTime <= CROSSFADE_S) {
+      setActive((a) => (a + 1) % HERO_SCENES.length)
+    }
+  }
 
   return (
     <section
       aria-label="Energy opportunities across Vietnam"
       className="relative isolate -mt-[68px] flex min-h-[100dvh] flex-col overflow-hidden bg-green-deep text-white md:-mt-[76px]"
     >
-      {/* Background scene: faststart cinematic Veo 3 video with exact frame-0 poster */}
+      {/* Background scenes: faststart cinematic Veo 3 videos with exact frame-0 posters */}
       <div className="absolute inset-0 -z-20 overflow-hidden">
-        <video
-          ref={videoRef}
-          src={HERO_VIDEO_SRC}
-          poster={HERO_POSTER_SRC}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="size-full origin-top-left scale-[1.09] object-cover object-center"
-        />
+        {HERO_SCENES.map((scene, i) => (
+          <video
+            key={scene.src}
+            ref={(el) => {
+              videoRefs.current[i] = el
+            }}
+            src={scene.src}
+            poster={scene.poster}
+            autoPlay={i === 0}
+            loop={single}
+            muted
+            playsInline
+            preload={i === 0 ? "auto" : "metadata"}
+            onTimeUpdate={onTimeUpdate(i)}
+            aria-hidden={i !== active}
+            style={{ transitionDuration: `${CROSSFADE_S}s` }}
+            className={cn(
+              "absolute inset-0 size-full origin-top-left scale-[1.09] object-cover object-center transition-opacity ease-in-out",
+              i === active ? "opacity-100" : "opacity-0"
+            )}
+          />
+        ))}
       </div>
       <div
         aria-hidden
