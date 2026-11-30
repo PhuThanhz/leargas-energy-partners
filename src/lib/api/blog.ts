@@ -59,10 +59,15 @@ export async function getPosts(page = 0, size = 12): Promise<PageResponse<PostSu
   cacheTag(blogTags.all)
 
   if (!isApiConfigured) return localPage(page, size)
-  const data = await apiFetch<PageResponse<PostSummary>>("/api/posts", {
-    query: { page, size, sort: "publishedAt,desc" },
-  })
-  return { ...data, content: data.content.map(withMediaUrl) }
+  try {
+    const data = await apiFetch<PageResponse<PostSummary>>("/api/posts", {
+      query: { page, size, sort: "publishedAt,desc" },
+    })
+    if (!Array.isArray(data?.content)) return localPage(page, size)
+    return { ...data, content: data.content.map(withMediaUrl) }
+  } catch {
+    return localPage(page, size)
+  }
 }
 
 /** GET /api/posts/{slug}. Returns null when the post does not exist. */
@@ -74,10 +79,13 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   if (!isApiConfigured) return localPosts.find((post) => post.slug === slug) ?? null
   try {
     const post = await apiFetch<Post>(`/api/posts/${encodeURIComponent(slug)}`)
+    if (!post?.slug || typeof post.content !== "string") {
+      return localPosts.find((item) => item.slug === slug) ?? null
+    }
     return withMediaUrl({ ...post, content: addHeadingIds(post.content) })
   } catch (error) {
     if (error instanceof ApiError && error.isNotFound) return null
-    throw error
+    return localPosts.find((post) => post.slug === slug) ?? null
   }
 }
 

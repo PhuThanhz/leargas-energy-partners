@@ -27,7 +27,7 @@ export async function Insights({ content }: { content: SiteContent["insights"] }
               <RevealLines
                 lines={[
                   content.title,
-                  <span key="1" className="inline-block pb-1 text-gold-deep italic">
+                  <span key="1" className="inline-block pb-1 text-gold-deep">
                     {content.accent}
                   </span>,
                 ]}

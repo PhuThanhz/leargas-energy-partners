@@ -106,15 +106,12 @@ export function WindGallery({ content }: { content: SiteContent["portfolio"] }) 
           <RevealLines
             lines={[
               content.title,
-              <span key="1" className="inline-block pb-1 text-gold-deep italic">
+              <span key="1" className="inline-block pb-1 text-gold-deep">
                 {content.accent}
               </span>,
             ]}
           />
         </h2>
-        <Reveal delay={0.1} className="lg:max-w-[400px] xl:max-w-[440px]">
-          <p className="text-[13.5px] leading-[1.65] text-muted-foreground">{content.intro}</p>
-        </Reveal>
 
         <Reveal delay={0.15} className="flex items-center gap-4">
           <span className="font-heading text-lg font-semibold text-green tabular-nums">
@@ -217,8 +214,7 @@ export function WindGallery({ content }: { content: SiteContent["portfolio"] }) 
                   <h3 className="line-clamp-1 font-heading text-[clamp(18px,2.4vh,22px)] leading-[1.2] font-medium transition-colors duration-300 group-hover:text-gold-pale">
                     {slide.title}
                   </h3>
-                  <div className="mt-2 flex items-center gap-3 text-xs text-white/65 tabular-nums">
-                    <span className="h-px w-6 bg-white/30 transition-all duration-500 group-hover:w-10 group-hover:bg-gold-pale" />
+                  <div className="mt-2 flex items-center text-xs text-white/75 tabular-nums">
                     {slide.capacity}
                   </div>
                 </div>

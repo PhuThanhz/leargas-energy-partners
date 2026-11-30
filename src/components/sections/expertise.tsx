@@ -42,15 +42,12 @@ export function ExpertiseSection({ content }: { content: SiteContent["services"]
             <RevealLines
               lines={[
                 content.title,
-                <span key="1" className="inline-block pb-1 text-gold-pale italic">
+                <span key="1" className="inline-block pb-1 text-gold-pale">
                   {content.accent}
                 </span>,
               ]}
             />
           </h2>
-          <Reveal delay={0.1} className="lg:max-w-[380px]">
-            <p className="text-[14px] leading-[1.65] text-white/65">{content.intro}</p>
-          </Reveal>
         </div>
 
         {/* Expanding photographic panels */}
@@ -82,13 +79,15 @@ export function ExpertiseSection({ content }: { content: SiteContent["services"]
                   }}
                   onMouseLeave={() => setPaused(false)}
                   onFocus={() => setIndex(i)}
-                  className="group absolute inset-0 cursor-pointer overflow-hidden rounded-[4px] text-left"
+                  className="group absolute inset-0 cursor-pointer overflow-hidden rounded-[4px] bg-[#0c2a20] text-left"
                 >
                   <Image
                     src={service.image.src}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    // All six panels are on screen together; fetch them up front, not on open.
+                    loading="eager"
                     style={{ objectPosition: focus }}
                     className={cn(
                       "object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.22,1,0.36,1)]",

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Newsreader } from "next/font/google"
+import { Manrope } from "next/font/google"
 
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { Toaster } from "@/components/ui/sonner"
@@ -8,16 +8,17 @@ import { cn } from "@/lib/utils"
 
 import "./globals.css"
 
-const fontSans = Geist({
+const fontSans = Manrope({
   variable: "--font-sans",
   subsets: ["latin", "latin-ext", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 
-const fontHeading = Newsreader({
+const fontHeading = Manrope({
   variable: "--font-heading",
   subsets: ["latin", "latin-ext", "vietnamese"],
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
   display: "swap",
 })
 

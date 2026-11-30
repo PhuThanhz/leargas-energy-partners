@@ -1,5 +1,3 @@
-import Image from "next/image"
-
 import { EnquiryButton } from "@/components/enquiry/enquiry-button"
 import { Reveal, RevealLines } from "@/components/motion/reveal"
 import type { SiteContent } from "@/content/site"
@@ -7,20 +5,26 @@ import type { SiteContent } from "@/content/site"
 import { ExecutionSteps } from "./execution"
 import { TurbineArt } from "./turbine-art"
 
+const CONTACT_VIDEO_SRC = "/videos/contact-wind.mp4?v=3"
+const CONTACT_POSTER_SRC = "/images/contact-wind-poster.jpg"
+
 export function ContactCta({ content }: { content: SiteContent["contact"] }) {
   return (
     <section
       id="contact"
       className="relative isolate section-screen overflow-hidden bg-[radial-gradient(ellipse_at_bottom_left,#001a12_0%,#013525_50%,#001c14_100%)] py-14 text-white md:py-18 lg:py-[clamp(28px,5vh,56px)]"
     >
-      <Image
-        src={content.image.src}
-        alt=""
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_60%] opacity-40 mix-blend-luminosity"
+      <video
+        src={CONTACT_VIDEO_SRC}
+        poster={CONTACT_POSTER_SRC}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 -z-20 size-full origin-top-left scale-[1.09] object-cover object-center opacity-55"
       />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,26,18,0.96),rgba(1,53,37,0.75)_50%,rgba(0,28,20,0.95))]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,24,16,0.92),rgba(1,48,34,0.62)_50%,rgba(0,24,16,0.88)),linear-gradient(0deg,rgba(0,24,16,0.85),transparent_50%)]" />
 
       {/* Golden Aura Glow */}
       <div
@@ -39,7 +43,7 @@ export function ContactCta({ content }: { content: SiteContent["contact"] }) {
               <RevealLines
                 lines={[
                   content.title,
-                  <span key="1" className="text-gold-pale italic">
+                  <span key="1" className="text-gold-pale">
                     {content.accent}
                   </span>,
                 ]}
@@ -53,7 +57,6 @@ export function ContactCta({ content }: { content: SiteContent["contact"] }) {
               <EnquiryButton variant="gold" size="lg">
                 {content.buttonLabel}
               </EnquiryButton>
-              <p className="text-[14px] text-white/65">{content.note}</p>
             </Reveal>
           </div>
           <Reveal viewport={{ once: true }} delay={0.3} y={0} className="hidden lg:block">

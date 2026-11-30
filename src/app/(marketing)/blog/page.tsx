@@ -37,7 +37,7 @@ export default async function BlogPage() {
               delay={0.1}
               lines={[
                 "Perspectives",
-                <span key="1" className="text-gold-pale italic">
+                <span key="1" className="text-gold-pale">
                   on wind.
                 </span>,
               ]}

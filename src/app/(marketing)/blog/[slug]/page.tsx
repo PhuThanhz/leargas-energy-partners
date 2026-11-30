@@ -70,7 +70,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             <RevealLines
               lines={[
                 "Weighing a wind investment",
-                <span key="1" className="text-gold-pale italic">
+                <span key="1" className="text-gold-pale">
                   in Vietnam?
                 </span>,
               ]}

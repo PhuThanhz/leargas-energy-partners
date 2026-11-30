@@ -93,7 +93,7 @@
   --secondary: var(--gold);
   --secondary-foreground: var(--ink);
   --muted: var(--stone-soft);
-  --muted-foreground: #5f6b63;
+  --muted-foreground: #46574d;
   --accent: var(--stone-soft);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
@@ -121,7 +121,15 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground select-none;
+    caret-color: transparent;
+  }
+  input,
+  textarea,
+  [contenteditable="true"],
+  .ProseMirror {
+    @apply select-text;
+    caret-color: auto;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -368,15 +376,9 @@
   }
 }
 
-/* Subtle film grain to add tactile depth to flat colour fields. */
+/* Disabled film grain overlay so typography and video remain razor-sharp. */
 .grain::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  display: none;
 }
 
 @keyframes blog-hero-zoom {

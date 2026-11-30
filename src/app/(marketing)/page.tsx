@@ -1,5 +1,6 @@
 import {
   ContactCta,
+  CorridorsSection,
   ExpertiseSection,
   FirmIdentity,
   Hero,
@@ -19,6 +20,7 @@ export default async function HomePage() {
       <FirmIdentity content={site.about} />
       <ExpertiseSection content={site.services} />
       <WindGallery content={site.portfolio} />
+      <CorridorsSection />
       <Insights content={site.insights} />
       <ContactCta content={site.contact} />
     </>

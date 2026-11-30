@@ -57,7 +57,7 @@ export function RevealLines({
       }}
     >
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em]">
+        <span key={i} className="-mb-[0.1em] block overflow-hidden pb-[0.2em]">
           <motion.span
             className="block"
             variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}

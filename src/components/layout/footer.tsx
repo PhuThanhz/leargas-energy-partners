@@ -29,12 +29,25 @@ export function Footer({ content, nav }: { content: SiteContent["footer"]; nav: 
       <div className="wrap pt-[clamp(72px,12vh,128px)]">
         {/* Statement */}
         <div>
-          <h2 className="font-heading text-[clamp(38px,5.2vw,80px)] leading-[1] font-semibold tracking-[-0.03em]">
+          <h2 className="font-heading text-[clamp(38px,5.2vw,80px)] leading-[1.08] font-semibold tracking-[-0.03em]">
             <RevealLines
               lines={[
-                content.line1,
-                content.line2,
-                <span key="2" className="text-gold-pale italic">
+                <span
+                  key="0"
+                  className="bg-gradient-to-b from-white/90 via-white/60 to-white/25 bg-clip-text text-transparent"
+                >
+                  {content.line1}
+                </span>,
+                <span
+                  key="1"
+                  className="bg-gradient-to-b from-white/90 via-white/60 to-white/25 bg-clip-text text-transparent"
+                >
+                  {content.line2}
+                </span>,
+                <span
+                  key="2"
+                  className="bg-gradient-to-b from-gold-pale/95 via-gold-pale/65 to-gold-pale/25 bg-clip-text text-transparent"
+                >
                   {content.accent}
                 </span>,
               ]}

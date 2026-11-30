@@ -51,6 +51,30 @@ export const photos = {
     src: "/images/sunset-sky.jpg",
     alt: "Wind turbines under a dramatic orange sunset",
   },
+  vietnamFlagWind: {
+    src: "/images/vietnam-flag-wind.jpg",
+    alt: "Vietnamese national flag waving beside wind turbines under a blue sky",
+  },
+  nearshoreJetty: {
+    src: "/images/nearshore-jetty.jpg",
+    alt: "Nearshore wind turbines connected by a coastal jetty in the Mekong Delta",
+  },
+  sunsetGlowWind: {
+    src: "/images/sunset-glow-wind.jpg",
+    alt: "Wind turbine silhouettes against a crimson and gold Vietnamese sunset",
+  },
+  ninhthuanPaddies: {
+    src: "/images/ninhthuan-paddies.jpg",
+    alt: "Onshore wind turbines across green rice paddies and mountains in Ninh Thuan, Vietnam",
+  },
+  mangroveNearshore: {
+    src: "/images/mangrove-nearshore.jpg",
+    alt: "Intertidal wind farm rising behind coastal mangrove forests in southern Vietnam",
+  },
+  mekongIntertidal: {
+    src: "/images/mekong-intertidal.jpg",
+    alt: "Aerial view of an intertidal wind farm and over-water walkways in the Mekong Delta",
+  },
 } satisfies Record<string, Photo>
 
 export const heroSlides = [
