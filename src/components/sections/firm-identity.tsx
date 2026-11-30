@@ -1,5 +1,6 @@
 "use client"
 
+import { CountUp } from "@/components/motion/count-up"
 import {
   ImageReveal,
   LineDraw,
@@ -9,16 +10,47 @@ import {
   StaggerItem,
 } from "@/components/motion/reveal"
 import type { SiteContent } from "@/content/site"
-import { cn } from "@/lib/utils"
 
 const ABOUT_VIDEO_SRC = "/videos/about-wind.mp4?v=3"
 const ABOUT_POSTER_SRC = "/images/about-wind-poster.jpg"
 
+/**
+ * A headline figure such as "13.3–25.1" or "10–15%" whose numbers count up from zero. The final
+ * text is laid out invisibly underneath so the counting digits never shift the layout.
+ */
+function AnimatedFigure({ value }: { value: string }) {
+  const parts = value.split(/(\d+(?:\.\d+)?)/).filter(Boolean)
+  return (
+    <span className="relative inline-block whitespace-nowrap">
+      <span className="sr-only">{value}</span>
+      <span aria-hidden className="invisible">
+        {value}
+      </span>
+      <span aria-hidden className="absolute inset-0">
+        {parts.map((p, i) =>
+          /^\d/.test(p) ? (
+            <CountUp
+              key={i}
+              to={parseFloat(p)}
+              decimals={p.split(".")[1]?.length ?? 0}
+              duration={1.8}
+            />
+          ) : (
+            <span key={i}>{p}</span>
+          )
+        )}
+      </span>
+    </span>
+  )
+}
+
 /** Who we are: a tall cinematic turbine showcase beside the firm's thesis, headline numbers and pillars. */
 export function FirmIdentity({ content }: { content: SiteContent["about"] }) {
   const { stats, pillars } = content
-  // Four figures read better as a 2×2 grid than squeezed into one row.
-  const statCols = stats.length === 4 ? 2 : Math.max(stats.length, 1)
+  // More than three figures wrap into rows (4 → 2×2, 6 → 3×2) instead of squeezing into one.
+  const statCols = stats.length <= 3 ? Math.max(stats.length, 1) : stats.length % 3 === 0 ? 3 : 2
+  // Phones never get more than two columns.
+  const mobileStatCols = Math.min(statCols, 2)
   return (
     <section
       id="about"
@@ -58,24 +90,22 @@ export function FirmIdentity({ content }: { content: SiteContent["about"] }) {
           {/* Headline numbers */}
           <div className="mt-[clamp(24px,5vh,52px)]">
             <LineDraw className="bg-ink/15" />
-            <div
-              className="grid"
-              style={{ gridTemplateColumns: `repeat(${statCols}, minmax(0, 1fr))` }}
+            {/* Open grid: whitespace separates the figures, no cell dividers. */}
+            <Stagger
+              step={0.1}
+              delay={0.15}
+              className="grid grid-cols-[repeat(var(--stat-cols),minmax(0,1fr))] gap-x-6 gap-y-[clamp(18px,3vh,28px)] py-[clamp(20px,3.6vh,32px)] sm:grid-cols-[repeat(var(--stat-cols-sm),minmax(0,1fr))] sm:gap-x-10"
+              style={
+                {
+                  "--stat-cols": mobileStatCols,
+                  "--stat-cols-sm": statCols,
+                } as React.CSSProperties
+              }
             >
               {stats.map((s, i) => (
-                <div
-                  key={`${s.label}-${i}`}
-                  className={cn(
-                    "min-w-0 pr-3 sm:pr-5",
-                    stats.length > statCols
-                      ? "py-[clamp(14px,2.4vh,22px)]"
-                      : "py-[clamp(18px,3.2vh,28px)]",
-                    i % statCols > 0 && "border-l border-ink/10 pl-3 sm:pl-5",
-                    i >= statCols && "border-t border-ink/10"
-                  )}
-                >
+                <StaggerItem key={`${s.label}-${i}`} className="min-w-0">
                   <div className="flex items-baseline gap-x-1.5 font-heading text-[clamp(22px,min(2.35vw,4.2vh),38px)] leading-none font-bold tracking-[-0.03em] text-green tabular-nums">
-                    <span className="whitespace-nowrap">{s.value}</span>
+                    <AnimatedFigure value={s.value} />
                     <span className="text-[12px] font-semibold tracking-normal whitespace-nowrap text-gold-deep sm:text-[13px]">
                       {s.unit}
                     </span>
@@ -83,9 +113,9 @@ export function FirmIdentity({ content }: { content: SiteContent["about"] }) {
                   <div className="mt-2.5 text-[13px] leading-snug font-medium text-ink/75 sm:text-[13.5px]">
                     {s.label}
                   </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
             <LineDraw className="bg-ink/15" delay={0.2} />
           </div>
 

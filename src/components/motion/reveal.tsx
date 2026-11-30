@@ -120,17 +120,20 @@ export function LineDraw({ className, delay = 0 }: { className?: string; delay?:
 export function Stagger({
   children,
   className,
+  style,
   delay = 0,
   step = 0.08,
 }: {
   children: React.ReactNode
   className?: string
+  style?: React.CSSProperties
   delay?: number
   step?: number
 }) {
   return (
     <motion.div
       className={className}
+      style={style}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}

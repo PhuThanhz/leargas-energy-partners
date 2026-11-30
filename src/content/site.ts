@@ -115,8 +115,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     stats: [
       { value: "38.56", unit: "GW", label: "Onshore wind · 2030" },
       { value: "6", unit: "GW", label: "Offshore wind · 2030" },
-      { value: "62–82", unit: "GW", label: "Solar · 2030" },
+      { value: "10–15%", unit: "/ year", label: "Electricity demand growth" },
       { value: "13.3–25.1", unit: "GW", label: "Battery storage · 2030" },
+      { value: "62–82", unit: "GW", label: "Solar · 2030" },
+      { value: "10%", unit: "/ year", label: "GDP growth target" },
     ],
     pillars: [
       {
