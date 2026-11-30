@@ -38,7 +38,10 @@ const nextConfig: NextConfig = {
     ],
     // Local dev only: the backend runs on localhost, which Next blocks by default (SSRF guard).
     dangerouslyAllowLocalIP: apiIsLocal && process.env.NODE_ENV !== "production",
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF encoding is too CPU-heavy for the 2GB VPS on a cache miss.
+    formats: ["image/webp"],
+    // No 3840 variant – nothing on the site needs a 4K render.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }]
