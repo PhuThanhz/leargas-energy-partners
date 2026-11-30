@@ -76,9 +76,9 @@ export type SectionKey = keyof SiteContent
 
 const servicePhotos = [
   { ...photos.sunsetSky, focus: "29% 50%" },
-  { ...photos.aerialGolden, focus: "80% 50%" },
+  { ...photos.solarUtility, focus: "45% 55%" },
   { ...photos.hillside, focus: "82% 50%" },
-  { ...photos.silhouette, focus: "77% 50%" },
+  { ...photos.solarRooftop, focus: "25% 50%" },
   { ...photos.offshoreDay, focus: "41% 50%" },
   { ...photos.foggyOffshore, focus: "74% 55%" },
 ]

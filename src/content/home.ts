@@ -36,11 +36,6 @@ export const services: Service[] = [
     description: "Structuring capital and connecting you with lenders and co-investors.",
     points: ["Financing strategy", "Investor introductions", "Co-investment structuring"],
   },
-  {
-    title: "Partners & contractors",
-    description: "Finding and vetting local partners, EPC contractors and suppliers.",
-    points: ["Partner search", "Contractor selection", "JV structuring"],
-  },
 ]
 
 export const markets: Market[] = [

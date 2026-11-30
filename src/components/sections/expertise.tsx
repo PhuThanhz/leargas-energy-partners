@@ -12,7 +12,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 const PANEL_MS = 6000
 
 /**
- * Advisory capabilities as six photographic panels. The active panel widens to reveal its
+ * Advisory capabilities as photographic panels. The active panel widens to reveal its
  * service; panels auto-advance quietly and open on hover or focus.
  */
 export function ExpertiseSection({ content }: { content: SiteContent["services"] }) {
@@ -86,7 +86,7 @@ export function ExpertiseSection({ content }: { content: SiteContent["services"]
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
-                    // All six panels are on screen together; fetch them up front, not on open.
+                    // All panels are on screen together; fetch them up front, not on open.
                     loading="eager"
                     style={{ objectPosition: focus }}
                     className={cn(
