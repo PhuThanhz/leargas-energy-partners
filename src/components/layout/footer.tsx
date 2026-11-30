@@ -63,9 +63,6 @@ export function Footer({ content, nav }: { content: SiteContent["footer"]; nav: 
             <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block">
               <LogoImage className="w-[200px] md:w-[220px]" />
             </Link>
-            <p className="mt-6 max-w-[340px] text-[14px] leading-[1.7] text-white/55">
-              {content.description}
-            </p>
           </div>
 
           <nav aria-label="Footer" className="col-span-2 lg:col-span-3 lg:col-start-6">

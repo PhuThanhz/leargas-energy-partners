@@ -110,11 +110,8 @@ export function Hero({ content }: { content: SiteContent["hero"] }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease, delay: 1.3 }}
-            className="mt-[clamp(28px,5.5vh,52px)] flex flex-col gap-6 border-t border-white/15 pt-[clamp(20px,3.5vh,32px)] md:flex-row md:items-center md:justify-between"
+            className="mt-[clamp(28px,5.5vh,52px)] border-t border-white/15 pt-[clamp(20px,3.5vh,32px)]"
           >
-            <p className="max-w-[500px] text-[16px] leading-[1.65] font-medium text-white/85 md:text-[17px]">
-              {content.intro}
-            </p>
             <div className="flex flex-wrap items-center gap-3.5">
               <Link href="/#services" className={arrowButton({ variant: "gold", size: "lg" })}>
                 <span>{content.primaryCta}</span>
